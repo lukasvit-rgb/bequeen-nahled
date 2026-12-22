@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Be Queen – návrh vzhledu v2 (náhled, ne produkce)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Ms+Madi&family=Questrial&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Manrope:wght@400;500;600&family=Fraunces:ital,opsz,wght,WONK@0,9..144,400,0;1,9..144,400,0&display=swap" rel="stylesheet">
+<script>(function(){var f=new URLSearchParams(location.search).get('f')||'a';if(f!=='dnes')document.documentElement.dataset.f=f})()</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="note">Náhled vzhledu v2 pro Lukáše a Beu · fotky jsou skutečné · šedé kurzívou = údaj chybí, doplní Bea · recenze jen jako ukázka do doby, než dají autorky souhlas</div>
+
+<div class="season">Hledáš dárek? <a href="#">Dárkový poukaz Be Queen</a> pošleme e-mailem hned po zaplacení <span class="missing">(sezónní pruh, jen v prosinci)</span></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Be Queen – úvod"><img src="img/02-zlata-cerna.svg" alt="Be Queen"></a>
+    <ul>
+      <li><a href="#terminy">Kurzy</a></li>
+      <li><a href="#terminy">Open class & akce</a></li>
+      <li><a href="#">Ceník</a></li>
+      <li><a href="#bea">O Bee</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a href="#obavy" style="border-bottom:1px solid var(--gold);padding-bottom:3px">Začni tady</a></li>
+    </ul>
+    <a class="btn btn-primary" href="#terminy">Rezervovat</a>
+    <button class="btn btn-ghost menu-btn" type="button">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1 HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">High Heels · Brno</p>
+      <h1>Buď svou vlastní <span class="script">královnou</span></h1>
+      <p class="lead">Ráda bys začala s High Heels, ale bojíš se, že na to nemáš? Nemusíš umět vůbec nic. Krok za krokem, v partě holek, které ti fandí.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#terminy">Najdi svůj termín</a>
+        <a class="btn btn-ghost" href="#obavy">Jsem tu poprvé</a>
+      </div>
+      <div class="next"><span class="dot"></span><span>Nejbližší kurz: <b>PURE HEELS Technique & Choreo</b> · od 12. 1. · úterý 19:30 · early bird do 31. 12.</span></div>
+    </div>
+    <div class="hero-photo">
+      <div class="arch"><img src="img/hero.jpg" alt="Bea, lektorka Be Queen, v taneční póze"></div>
+      <span class="sign" aria-hidden="true">Bea</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 TERMÍNY -->
+<section class="dates" id="terminy">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <p class="eyebrow">Nejbližší volné termíny</p>
+        <h2>Vyber si svůj <span class="script">večer</span></h2>
+      </div>
+      <div class="tabs" role="group" aria-label="Filtr termínů">
+        <button class="tab" aria-pressed="true" data-f="all">Vše</button>
+        <button class="tab" aria-pressed="false" data-f="zac">Začínám</button>
+        <button class="tab" aria-pressed="false" data-f="pok">Pokračuju</button>
+        <button class="tab" aria-pressed="false" data-f="oc">Open class</button>
+      </div>
+    </div>
+    <div class="cards">
+      <article class="card" data-k="zac pok">
+        <div class="ph"><img src="img/technique.jpg" alt="Bea v taneční póze, kurz Technique & Choreo" loading="lazy"></div>
+        <div class="body">
+          <span class="spots">Volná místa: <span class="missing">z rezervací</span></span>
+          <div class="level">Začátečnice i mírně pokročilé</div>
+          <h3>PURE HEELS Technique & Choreo</h3>
+          <p>Osm úterních lekcí, kde se naučíš tančit na podpatku technicky správně a jistě.</p>
+          <p class="incl"><b>V ceně:</b> 8 × 90 min, stálá skupina, natočená choreografie na konci lekce <span class="missing">+ doplní Bea</span></p>
+          <ul class="facts">
+            <li><span>Kdy</span><span>úterý 19:30–21:00</span></li>
+            <li><span>Termín</span><span>12. 1.–2. 3. 2027</span></li>
+            <li><span>Kde</span><span>Mendlovo nám. 2a</span></li>
+            <li><span>Cena</span><span>3 200 Kč do 31. 12., pak 3 600 Kč</span></li>
+          </ul>
+        </div>
+        <div class="foot"><a class="btn btn-ghost" href="kurz-technique.html">Detail</a><a class="btn btn-primary" href="kurz-technique.html#rezervace">Rezervovat</a></div>
+      </article>
+
+      <article class="card" data-k="zac pok">
+        <div class="ph"><img src="img/another-one-3.jpg" alt="Kurzistky Be Queen při choreografii" loading="lazy"></div>
+        <div class="body">
+          <span class="spots">Volná místa: <span class="missing">z rezervací</span></span>
+          <div class="level">Začátečnice i mírně pokročilé</div>
+          <h3>Choreo & Expression</h3>
+          <p>Osm čtvrtečních večerů zaměřených na choreografii a výraz. <span class="missing">Popis doplní Bea.</span></p>
+          <p class="incl"><b>V ceně:</b> 8 × 90 min, stálá skupina <span class="missing">+ doplní Bea</span></p>
+          <ul class="facts">
+            <li><span>Kdy</span><span>čtvrtek 19:30–21:00</span></li>
+            <li><span>Termín</span><span>14. 1.–4. 3. 2027</span></li>
+            <li><span>Kde</span><span>Veslařská 183</span></li>
+            <li><span>Cena</span><span>3 200 Kč se zálohou do 31. 12., pak 3 600 Kč</span></li>
+          </ul>
+        </div>
+        <div class="foot"><a class="btn btn-ghost" href="#">Detail</a><a class="btn btn-primary" href="#">Rezervovat</a></div>
+      </article>
+
+      <article class="card" data-k="zac">
+        <div class="ph"><img src="img/beginners.jpg" alt="Červené lodičky, kurz pro začátečnice" loading="lazy" style="object-position:50% 60%"></div>
+        <div class="body">
+          <span class="spots">Další běh zatím není vypsaný</span>
+          <div class="level">Úplné začátečnice</div>
+          <h3>High Heels Beginners</h3>
+          <p>Úplné základy krok za krokem, v prostředí, kde se nemusíš bát dělat chyby.</p>
+          <ul class="facts">
+            <li><span>Kdy</span><span class="missing">doplní Bea</span></li>
+            <li><span>Termín</span><span class="missing">doplní Bea</span></li>
+            <li><span>Kde</span><span class="missing">doplní Bea</span></li>
+            <li><span>Cena</span><span class="missing">doplní Bea</span></li>
+          </ul>
+        </div>
+        <div class="foot"><a class="btn btn-ghost" href="#">Detail</a><a class="btn btn-primary" href="#prednost">Čekací listina</a></div>
+      </article>
+
+      <article class="card" data-k="oc">
+        <div class="ph"><img src="img/glamorous-12.jpg" alt="Plný sál tanečnic na podpatcích" loading="lazy"></div>
+        <div class="body">
+          <span class="spots">Jeden večer, bez závazku</span>
+          <div class="level">Pro všechny</div>
+          <h3>Open class</h3>
+          <p>Nechceš se hned upsat na celý kurz? Přijď na jeden večer a vezmi s sebou kámošku.</p>
+          <ul class="facts">
+            <li><span>Kdy</span><span class="missing">nejbližší termín doplní Bea</span></li>
+            <li><span>Kde</span><span class="missing">doplní Bea</span></li>
+            <li><span>Cena</span><span>500–600 Kč <span class="missing">(ověřit)</span></span></li>
+          </ul>
+        </div>
+        <div class="foot"><a class="btn btn-ghost" href="#">Detail</a><a class="btn btn-primary" href="#">Chytni si místo</a></div>
+      </article>
+    </div>
+    <p style="margin:26px 0 0;font-size:14.5px">Všechny ceny, zálohy a storno na jednom místě: <a href="#" style="color:var(--black)">Ceník a pravidla</a></p>
+  </div>
+</section>
+
+<!-- 3 JAK TO VYPADÁ -->
+<section class="look">
+  <div class="wrap">
+    <div class="look-grid">
+      <div class="look-img"><img src="img/glamorous-5.jpg" alt="Kurzistky Be Queen tančí v sále" loading="lazy"></div>
+      <div>
+        <p class="eyebrow">Jak to u nás vypadá</p>
+        <h2>Tady můžeš být <span class="script">sama sebou</span></h2>
+        <p class="look-lead">Nikomu nemusíš nic dokazovat.</p>
+        <ul class="benefits">
+          <li><b>Stálá parta.</b> Máme holky, které se vracejí kurz za kurzem. A mezi ně rychle zapadneš.</li>
+          <li><b>Jasný průběh lekce.</b> Rozehřátí, technika, choreografie po částech, na konci celá.</li>
+          <li><b>Progres, který uvidíš.</b> Choreo si na konci natočíme. Na video jít nemusíš.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="progress" aria-label="Pokrok začátečnic">
+      <div class="slot"><div><b>1. lekce</b>krátké video skupiny začátečnic<br><span class="missing">natočit, se souhlasem holek</span></div></div>
+      <div class="slot"><div><b>8. lekce</b>stejná skupina, stejná choreografie<br><span class="missing">natočit, se souhlasem holek</span></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 3b RECENZE -->
+<section class="reviews" id="recenze">
+  <div class="wrap">
+    <div class="rv-head">
+      <div>
+        <p class="eyebrow">Recenze</p>
+        <h2>Co říkají <span class="script">holky</span></h2>
+      </div>
+      <div class="rv-google"><b>★★★★★</b> Google recenze <span class="missing">(až bude profil a první hodnocení)</span></div>
+    </div>
+    <div class="rv-grid">
+      <figure class="rv rv-big"><span class="rv-tag">Začínala jsem</span><blockquote>„Sem přijde recenze, až s ní autorka souhlasí.“</blockquote><figcaption>Kurzistka<span>zpráva Bee</span></figcaption></figure>
+      <figure class="rv"><span class="rv-tag">Komunita</span><blockquote>„Sem přijde recenze, až s ní autorka souhlasí.“</blockquote><figcaption>Kurzistka<span>komentář na Instagramu</span></figcaption></figure>
+      <figure class="rv"><span class="rv-tag">Jak Bea učí</span><blockquote>„Sem přijde recenze, až s ní autorka souhlasí.“</blockquote><figcaption>Kurzistka<span>zpráva Bee</span></figcaption></figure>
+      <figure class="rv"><span class="rv-tag">Po lekci</span><blockquote>„Sem přijde recenze, až s ní autorka souhlasí.“</blockquote><figcaption>Kurzistka<span>zpráva Bee</span></figcaption></figure>
+      <figure class="rv"><span class="rv-tag">Komunita</span><blockquote>„Sem přijde recenze, až s ní autorka souhlasí.“</blockquote><figcaption>Kurzistka<span>komentář na Instagramu</span></figcaption></figure>
+      <figure class="rv"><span class="rv-tag">Jak Bea učí</span><blockquote>„Sem přijde recenze, až s ní autorka souhlasí.“</blockquote><figcaption>Kurzistka<span>zpráva Bee</span></figcaption></figure>
+      <figure class="rv"><span class="rv-tag">Beginners kurz</span><blockquote>„Sem přijde recenze, až s ní autorka souhlasí.“</blockquote><figcaption>Kurzistka Beginners<span>sdílený příběh na IG</span></figcaption></figure>
+      <figure class="rv"><span class="rv-tag">Po lekci</span><blockquote>„Sem přijde recenze, až s ní autorka souhlasí.“</blockquote><figcaption>Kurzistka<span>zpráva Bee</span></figcaption></figure>
+    </div>
+    <p class="rv-note">Skutečné recenze holek sem doplníme, až dají souhlas. <span class="missing">Náhled: zatím bez souhlasu, neoficiální.</span></p>
+  </div>
+</section>
+
+<!-- večerní moment: videoproject -->
+<section class="night" aria-label="Videoproject">
+  <img class="poster" src="img/hero-poster.jpg" alt="">
+  <video autoplay muted loop playsinline poster="img/hero-poster.jpg"><source src="img/hero.mp4" type="video/mp4"></video>
+  <div class="in">
+    <img class="logo" src="img/01-hlavni-zlata-bila.svg" alt="">
+    <p class="eyebrow" style="color:var(--gold)">Videoproject</p>
+    <h2>Nejde jen o výsledné <span class="script">video</span></h2>
+    <p>Jde o ten pocit být součástí něčeho většího. Choreografie po částech a na konci profi natáčení se štábem.</p>
+    <a class="btn btn-light" href="#">Podívej se na videoproject</a>
+  </div>
+</section>
+
+<!-- 4 BEA -->
+<section class="bea" id="bea">
+  <div class="wrap bea-grid">
+    <div class="arch"><img src="img/about.jpg" alt="Beata Klimešová, lektorka a zakladatelka Be Queen" loading="lazy"></div>
+    <div>
+      <p class="eyebrow">Lektorka a zakladatelka</p>
+      <h2>Ahoj, jsem <span class="script">Bea</span></h2>
+      <hr class="rule">
+      <p>Dřív jsem tancovala soutěžně. Pravidla tam platila na všechno: na pohyb, na šaty, na make-up i na vlasy. Každý víkend jiná soutěž a pořád se vejít do ideálu.</p>
+      <p>V roce 2022 jsem objevila heels a poprvé jsem tančila jen za sebe. Tuhle svobodu teď dávám dál. Choreo mám hotové dny dopředu, ale klidně přiznám, že i mně v půlce vypadne krok. Tady se nemusíš omlouvat. Jdeme na to spolu.</p>
+      <p class="missing" style="font-size:14px">Text je návrh podle rozhovoru, Bea ho schválí nebo upraví.</p>
+      <p style="font-size:15.5px"><b style="color:var(--black);font-weight:400">Tvoje heels cesta:</b> open class → Beginners → Technique & Choreo → Floorwork → Videoproject</p>
+      <blockquote class="quote" style="margin:6px 0 26px">„Sem přijde recenze, až s ní autorka souhlasí.“<span class="who">kurzistka · zpráva Bee</span></blockquote>
+      <a class="btn btn-ghost" href="#">Víc o mně</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5 OBAVY -->
+<section class="faq" id="obavy">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="eyebrow">Jsi tu poprvé?</p>
+      <h2>Ten první krok bývá <span class="script">nejtěžší</span></h2>
+      <p style="margin-top:22px">Další už uděláme spolu. Tady jsou odpovědi na to, na co se ptá skoro každá z nás.</p>
+      <blockquote class="quote" style="margin-top:26px">„Sem přijde recenze, až s ní autorka souhlasí.“<span class="who">kurzistka · zpráva Bee</span></blockquote>
+      <div class="links">
+        <a href="#">Co čekat na první lekci</a>
+        <a href="#">Co si obléct a jaké boty</a>
+        <a href="#">Jak se dostat do sálu (MHD, parkování, šatny)</a>
+      </div>
+    </div>
+    <div>
+      <details open><summary>Nikdy jsem netančila. Zvládnu to?</summary><p>Ano. Nemusíš umět vůbec nic, všechno projdeme krok za krokem. Všechny jsme jednou začínaly.</p></details>
+      <details><summary>Jaké boty si mám vzít?</summary><p>Na první lekci stačí lodičky nebo kozačky, ve kterých se cítíš jistě. <span class="verify">Bea ověří</span></p></details>
+      <details><summary>Budou na mě všichni koukat?</summary><p>Nikdo nekouká na tebe. Všechny jsme tu samy za sebe, a přitom spolu.</p></details>
+      <details><summary>Musím být na videu?</summary><p>Nemusíš, stačí říct. <span class="verify">Bea ověří</span></p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 6 ZÁVĚR + PŘEDNOSTNÍ PŘÍSTUP -->
+<section class="final">
+  <div class="wrap">
+    <p class="final script-lead">Tak kašli na všechny pochybnosti</p>
+    <h2>Tvoje místo na parketu čeká.</h2>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#terminy">Rezervovat</a>
+      <a class="btn btn-ghost" href="#">Dárkový poukaz</a>
+    </div>
+    <div class="priority" id="prednost">
+      <p class="eyebrow">Nesedí ti termín?</p>
+      <h3>Dozvíš se o nových kurzech dřív</h3>
+      <p style="margin:0">Přednostní přístup k registraci a k tomu hned průvodce „Než přijdeš poprvé“ zdarma.</p>
+      <form class="form" onsubmit="event.preventDefault()">
+        <input type="email" placeholder="Tvůj e-mail" aria-label="E-mail" required>
+        <button class="btn btn-primary" type="submit">Chci vědět první</button>
+      </form>
+      <label class="consent"><input type="checkbox"> <span>Chci dostávat novinky a nabídky Be Queen e-mailem. Odhlásit se můžu kdykoli. <a href="#">Ochrana osobních údajů</a></span></label>
+      <p class="alt">Radši WhatsApp? <a href="#">Sleduj kanál Be Queen</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="kontakt">
+  <div class="wrap foot-grid">
+    <div><img src="img/02-zlata-cerna.svg" alt="Be Queen"><p>High Heels lekce v Brně.<br>Buď svou vlastní královnou.</p></div>
+    <div><h4>Kde tančíme</h4><ul><li>Mendlovo náměstí 2a</li><li>Špitálka 6</li><li>FSpS MUNI, Kamenice 5</li><li>Veslařská 183</li></ul></div>
+    <div><h4>Kontakt</h4><ul><li><a href="#">WhatsApp</a></li><li><a href="https://www.instagram.com/be.queen.official/">Instagram</a></li><li class="missing">e-mail doplní Bea</li><li class="missing">IČO doplní Bea</li></ul></div>
+    <div><h4>Dokumenty</h4><ul><li><a href="#">Ceník a pravidla</a></li><li><a href="#">Dárkový poukaz</a></li><li><a href="#">Obchodní podmínky</a></li><li><a href="#">Storno podmínky</a></li><li><a href="#">Ochrana osobních údajů</a></li></ul></div>
+  </div>
+</footer>
+
+<div class="mbar"><small>2 kurzy od ledna<br>od 3 200 Kč do 31. 12.</small><a class="btn btn-primary" href="#terminy">Rezervovat</a></div>
+
+<script>
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed','false'));
+  t.setAttribute('aria-pressed','true');
+  const f=t.dataset.f;
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hidden',f!=='all'&&!c.dataset.k.split(' ').includes(f)));
+}));
+const v=document.querySelector('.night video');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)){v.remove()}
+</script>
+</body>
+</html>

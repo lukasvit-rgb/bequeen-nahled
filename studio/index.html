@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Be Queen">
+<title>Be Queen studio</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#000;--gold:#E5C48D;--gold-d:#8A6A33;--beige:#F4EEE6;--beige-d:#E8DDCF;--line:#E4D8C8;--text:#3A3A3A;--muted:#8a8178;--red:#B3261E;--red-bg:#FBE9E7;--ok:#2E6B3F;
+--serif:'EB Garamond',Georgia,serif;--sans:'Jost',system-ui,-apple-system,sans-serif;--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#fff;color:var(--text);font:16px/1.45 var(--sans)}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:10;background:var(--black);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;display:flex;align-items:center;gap:12px}
+header img{height:34px}
+header h1{font:500 22px/1 var(--serif);margin:0;flex:1}
+header h1 em{color:var(--gold);font-style:italic}
+header .date{font-size:12px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+main{max-width:760px;margin:0 auto;padding:16px 16px calc(96px + var(--safe-b))}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:var(--safe-b)}
+nav button{flex:1;border:0;background:none;padding:9px 2px 8px;font-size:11.5px;letter-spacing:.04em;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6}
+nav button.on{color:#000;font-weight:600}
+nav button.on svg{stroke:var(--gold-d)}
+h2{font:500 26px/1.15 var(--serif);color:#000;margin:6px 0 4px}
+h3{font:600 19px/1.2 var(--serif);color:#000;margin:22px 0 8px;display:flex;align-items:baseline;gap:8px}
+h3 .count{font:500 12px var(--sans);color:var(--gold-d);background:var(--beige);border-radius:20px;padding:1px 9px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.card.beige{background:var(--beige);border-color:var(--beige)}
+.card.dark{background:#000;color:#eee;border-color:#000}
+.card.dark b{color:var(--gold)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.chk{flex:none;width:26px;height:26px;border-radius:50%;border:1.6px solid var(--gold-d);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-top:1px}
+.chk.on{background:var(--gold);border-color:var(--gold)}
+.chk.on::after{content:"";width:10px;height:6px;border-left:2px solid #000;border-bottom:2px solid #000;transform:rotate(-45deg) translate(1px,-1px)}
+.task .body{flex:1;min-width:0}
+.task .t{font-weight:500;color:#000}
+.task .m{font-size:13px;color:var(--muted);margin-top:2px}
+.task .when{flex:none;text-align:right;font-size:13px;color:var(--gold-d);font-weight:500;white-space:nowrap}
+.task.late .when{color:var(--red)}
+.task.done .t{text-decoration:line-through;color:var(--muted)}
+.pill{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:20px;padding:1px 8px;margin-right:4px;vertical-align:1px}
+.p-mk{background:#000;color:var(--gold)}
+.p-sv{background:var(--beige-d);color:#5a4a33}
+.p-st{border:1px solid var(--gold-d);color:var(--gold-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;background:#000;color:#fff;padding:10px 18px;font-weight:500;cursor:pointer;min-height:44px}
+.btn.gold{background:var(--gold);color:#000}
+.btn.ghost{background:#fff;color:#000;border:1px solid #000}
+.btn.small{padding:6px 12px;min-height:34px;font-size:14px}
+.btn.link{background:none;color:var(--gold-d);padding:4px 0;min-height:0;text-decoration:underline}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 0}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px;color:#000}
+label.f textarea{min-height:70px}
+label.f input:focus,label.f select:focus,label.f textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+.course{cursor:pointer}
+.course .name{font:600 19px/1.2 var(--serif);color:#000}
+.course .info{font-size:14px;color:var(--muted);margin-top:3px}
+.course .next{font-size:14px;margin-top:8px;color:#000}
+.status{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--gold-d)}
+.bar{height:6px;background:var(--beige);border-radius:4px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--gold)}
+.txt{white-space:pre-wrap;background:var(--beige);border-radius:10px;padding:12px;font-size:15px;color:#000;margin:6px 0}
+.txtmeta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted)}
+.warn{color:var(--red);font-weight:600}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(24px + var(--safe-b))}
+.sheet .close{float:right;border:0;background:var(--beige);border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
+table.calc{width:100%;border-collapse:collapse;font-size:14px}
+table.calc th{text-align:right;font-weight:600;color:#000;padding:6px 4px;border-bottom:2px solid var(--gold)}
+table.calc th:first-child,table.calc td:first-child{text-align:left}
+table.calc td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+table.calc input{width:100%;max-width:92px;text-align:right;padding:6px;border:1px solid var(--line);border-radius:8px;font-size:15px;color:#0000c8}
+table.calc input.est{background:#FFF6CC}
+table.calc tr.key td{background:var(--beige);font-weight:600;color:#000}
+table.calc .neg{color:var(--red)}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:6px 0 4px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;white-space:nowrap;cursor:pointer;font-size:14px}
+.tabs button.on{background:#000;color:#fff;border-color:#000}
+.toast{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));transform:translateX(-50%);background:#000;color:var(--gold);padding:10px 18px;border-radius:999px;z-index:30;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.kpi{display:flex;gap:10px;margin:8px 0}
+.kpi div{flex:1;background:var(--beige);border-radius:12px;padding:10px}
+.kpi b{display:block;font:600 24px/1.1 var(--serif);color:#000}
+.kpi span{font-size:12px;color:var(--muted)}
+@media(min-width:700px){.grid2.w3{grid-template-columns:1fr 1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><img src="logo.svg" alt="Be Queen"><h1>Be Queen <em>studio</em></h1><span class="date" id="today"></span></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* =========================================================
+   Be Queen studio · v1 (data jen v tomto zařízení, zálohy JSON)
+   Datová vrstva je oddělená (Store), aby šla ve v2 vyměnit za Firebase.
+   ========================================================= */
+const KEY='bequeen-studio-v1';
+const DAY=86400000;
+
+/* ---------- šablony kroků podle typu akce ---------- */
+// anchor: start = 1. lekce, end = poslední lekce, eb = konec early bird
+const DEFAULT_TEMPLATES={
+  kurz:[
+    {k:'sal',l:'Zabookovat sál',o:-77,a:'start',ch:'Bea',ty:'',tx:''},
+    {k:'reservio',l:'Zadat kurz do Reservia (všech 8 termínů)',o:-49,a:'start',ch:'Reservio',ty:'',tx:''},
+    {k:'teaser',l:'Teaser: chystám nový kurz',o:-42,a:'start',ch:'Stories, WhatsApp',ty:'',tx:'teaser'},
+    {k:'prednost',l:'Přednostní registrace pro holky z minulého kurzu',o:-35,a:'start',ch:'E-mail, SMS se souhlasem',ty:'mk',tx:'prednost'},
+    {k:'otevreni',l:'Otevřít registrace pro všechny',o:-28,a:'start',ch:'IG, web, e-mail, SMS',ty:'mk',tx:'otevreni'},
+    {k:'ebremind',l:'Připomenout konec early bird',o:-2,a:'eb',ch:'Stories, e-mail, SMS se souhlasem',ty:'mk',tx:'ebremind'},
+    {k:'eb',l:'Konec early bird: přepnout cenu',o:0,a:'eb',ch:'Reservio, IG',ty:'',tx:''},
+    {k:'uvitani',l:'Uvítací e-mail „Jdu poprvé“',o:-5,a:'start',ch:'E-mail',ty:'sv',tx:'uvitani'},
+    {k:'pripominka',l:'Připomínka 1. lekce',o:-2,a:'start',ch:'SMS',ty:'sv',tx:'pripominka'},
+    {k:'navaz',l:'Nabídka navazujícího kurzu',o:28,a:'start',ch:'E-mail, osobně na lekci',ty:'mk',tx:'navaz'},
+    {k:'recenze',l:'Poprosit o recenzi',o:1,a:'end',ch:'E-mail',ty:'mk',tx:'recenze'}
+  ],
+  'open class':[
+    {k:'sal',l:'Zabookovat sál',o:-42,a:'start',ch:'Bea',ty:'',tx:''},
+    {k:'reservio',l:'Zadat do Reservia',o:-35,a:'start',ch:'Reservio',ty:'',tx:''},
+    {k:'otevreni',l:'Oznámit a otevřít přihlášky',o:-28,a:'start',ch:'IG, web, e-mail, SMS',ty:'mk',tx:'otevreni'},
+    {k:'posledni',l:'Poslední místa: připomenout',o:-7,a:'start',ch:'Stories, WhatsApp',ty:'',tx:'posledni'},
+    {k:'pripominka',l:'Připomínka den předem',o:-1,a:'start',ch:'SMS',ty:'sv',tx:'pripominka'},
+    {k:'navaz',l:'Pozvat na nejbližší kurz',o:1,a:'start',ch:'E-mail',ty:'mk',tx:'navaz'}
+  ],
+  workshop:[
+    {k:'sal',l:'Zabookovat sál',o:-56,a:'start',ch:'Bea',ty:'',tx:''},
+    {k:'reservio',l:'Zadat do Reservia',o:-42,a:'start',ch:'Reservio',ty:'',tx:''},
+    {k:'otevreni',l:'Oznámit a otevřít přihlášky',o:-35,a:'start',ch:'IG, web, e-mail, SMS',ty:'mk',tx:'otevreni'},
+    {k:'posledni',l:'Poslední místa: připomenout',o:-7,a:'start',ch:'Stories, WhatsApp',ty:'',tx:'posledni'},
+    {k:'pripominka',l:'Připomínka den předem',o:-1,a:'start',ch:'SMS',ty:'sv',tx:'pripominka'},
+    {k:'recenze',l:'Poděkovat a poprosit o recenzi',o:1,a:'end',ch:'E-mail',ty:'mk',tx:'recenze'}
+  ],
+  lekce:[
+    {k:'reservio',l:'Zadat do Reservia',o:-35,a:'start',ch:'Reservio',ty:'',tx:''},
+    {k:'otevreni',l:'Oznámit lekci (aspoň měsíc předem)',o:-28,a:'start',ch:'IG, WhatsApp, e-mail, SMS',ty:'mk',tx:'otevreni'},
+    {k:'pripominka',l:'Připomínka den předem',o:-1,a:'start',ch:'SMS',ty:'sv',tx:'pripominka'}
+  ],
+  videoprojekt:[
+    {k:'sal',l:'Zabookovat sál a kameramana',o:-70,a:'start',ch:'Bea',ty:'',tx:''},
+    {k:'otevreni',l:'Oznámit a otevřít přihlášky',o:-42,a:'start',ch:'IG, web, e-mail, SMS',ty:'mk',tx:'otevreni'},
+    {k:'posledni',l:'Poslední místa: připomenout',o:-10,a:'start',ch:'Stories, WhatsApp',ty:'',tx:'posledni'},
+    {k:'pripominka',l:'Připomínka 1. zkoušky',o:-2,a:'start',ch:'SMS',ty:'sv',tx:'pripominka'},
+    {k:'recenze',l:'Video ven + poprosit o recenzi',o:7,a:'end',ch:'IG, e-mail',ty:'mk',tx:'recenze'}
+  ]
+};
+const TYPES=Object.keys(DEFAULT_TEMPLATES);
+const STATUSES=['plán','oznámit','prodej','plno','běží','skončil','zrušeno'];
+const DAYS=['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'];
+
+const DEFAULT_CALC={
+  names:['Opatrný','Realistický','Ambiciózní'],
+  rows:[
+    {k:'cena',l:'Cena kurzu (Kč)',v:[3200,3400,3600]},
+    {k:'lekci',l:'Lekcí v kurzu',v:[8,8,8]},
+    {k:'kurzy',l:'Kurzů týdně',v:[2,3,4],est:true},
+    {k:'kap',l:'Kapacita kurzu',v:[20,20,20],est:true},
+    {k:'obs',l:'Obsazenost (%)',v:[70,85,100]},
+    {k:'behy',l:'Běhů za rok',v:[4,4,4],est:true},
+    {k:'sal',l:'Sál za lekci (Kč)',v:[1000,1000,1000],est:true},
+    {k:'prime',l:'Kamera a další za lekci (Kč)',v:[500,500,500],est:true},
+    {k:'fix',l:'Ostatní náklady měsíčně (Kč)',v:[10000,10000,10000],est:true},
+    {k:'dan',l:'Rezerva na daně (%)',v:[25,25,25],est:true},
+    {k:'admin',l:'Příprava a admin týdně (h)',v:[15,12,10],est:true},
+    {k:'delka',l:'Délka lekce (h)',v:[1.5,1.5,1.5]},
+    {k:'cil',l:'Cíl čistého měsíčně (Kč)',v:[50000,50000,50000],est:true}
+  ],
+  dph:2000000
+};
+
+function uid(){return Math.random().toString(36).slice(2,10)}
+function iso(d){const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+function parse(s){if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function addDays(s,n){const d=parse(s);d.setDate(d.getDate()+n);return iso(d)}
+function todayIso(){return iso(new Date())}
+function diff(a,b){return Math.round((parse(a)-parse(b))/DAY)}
+function fmt(s){if(!s)return '';const d=parse(s);return d.getDate()+'. '+(d.getMonth()+1)+'.'}
+function fmtY(s){if(!s)return '';const d=parse(s);return d.getDate()+'. '+(d.getMonth()+1)+'. '+d.getFullYear()}
+function dayName(s){return s?DAYS[parse(s).getDay()]:''}
+function kc(n){return Math.round(n).toLocaleString('cs-CZ')+' Kč'}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function noDia(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[–—]/g,'-').replace(/[„“”]/g,'"')}
+
+/* ---------- Store (localStorage, v2 → Firebase) ---------- */
+let LOAD_ERROR=null;
+const Store={
+  load(){
+    let raw=null;
+    try{raw=localStorage.getItem(KEY)}catch(e){LOAD_ERROR='Úložiště v prohlížeči není dostupné.';return seed()}
+    if(raw===null)return seed();
+    try{return sanitize(JSON.parse(raw))}
+    catch(e){LOAD_ERROR='Uložená data se nepodařilo načíst. Nic se nepřepsalo. Stáhni si je přes Nastavení → Stáhnout poškozená data a pošli je Lukášovi.';return seed()}
+  },
+  save(s){
+    if(LOAD_ERROR)return false;
+    try{s.updated=new Date().toISOString();localStorage.setItem(KEY,JSON.stringify(s));return true}
+    catch(e){alert('Změnu se nepodařilo uložit (plné nebo zablokované úložiště). Stáhni si zálohu.');return false}
+  }
+};
+const DATE_RE=/^\d{4}-\d{2}-\d{2}$/, ID_RE=/^[a-z0-9]{1,24}$/;
+function sStr(v,max=300){return v==null?'':String(v).slice(0,max)}
+function sNum(v){if(v===''||v==null)return '';const n=Number(v);return isFinite(n)?n:''}
+function sDate(v){if(typeof v!=='string'||!DATE_RE.test(v))return '';const d=parse(v);return iso(d)===v?v:''}
+function sanitize(s){
+  if(!s||typeof s!=='object'||!Array.isArray(s.courses))throw new Error('format');
+  const stepKeys=new Set(Object.values(DEFAULT_TEMPLATES).flat().map(x=>x.k));
+  const flags=o=>{const r={};if(o&&typeof o==='object')for(const k of Object.keys(o))if(stepKeys.has(k))r[k]=1;return r};
+  const dates=o=>{const r={};if(o&&typeof o==='object')for(const k of Object.keys(o))if(stepKeys.has(k)&&sDate(o[k]))r[k]=o[k];return r};
+  const out={version:1,created:sStr(s.created,40),lastBackup:sDate(String(s.lastBackup||'').slice(0,10))?String(s.lastBackup).slice(0,30):null,
+    courses:s.courses.filter(c=>c&&typeof c==='object').map(c=>({
+      id:ID_RE.test(c.id)?c.id:uid(),name:sStr(c.name,120)||'Bez názvu',type:TYPES.includes(c.type)?c.type:'kurz',
+      level:sStr(c.level,120),time:sStr(c.time,40),hall:sStr(c.hall,120),start:sDate(c.start),lessons:Math.min(60,Math.max(1,parseInt(c.lessons,10)||1)),
+      capacity:sNum(c.capacity),priceEarly:sNum(c.priceEarly),price:sNum(c.price),ebUntil:sDate(c.ebUntil),deposit:sNum(c.deposit),
+      link:/^https?:\/\//.test(c.link||'')?sStr(c.link,300):'',status:STATUSES.includes(c.status)?c.status:'plán',note:sStr(c.note,2000),
+      done:flags(c.done),over:dates(c.over)}))};
+  const seen=new Set();out.courses.forEach(c=>{while(seen.has(c.id))c.id=uid();seen.add(c.id)});
+  out.templates=structuredClone(DEFAULT_TEMPLATES);
+  if(s.templates&&typeof s.templates==='object')for(const ty of TYPES){const src=s.templates[ty];if(Array.isArray(src))out.templates[ty].forEach(st=>{const m=src.find(x=>x&&x.k===st.k);if(m&&Number.isInteger(+m.o))st.o=+m.o})}
+  out.calc=structuredClone(DEFAULT_CALC);
+  if(s.calc&&Array.isArray(s.calc.rows))out.calc.rows.forEach(r=>{const m=s.calc.rows.find(x=>x&&x.k===r.k);if(m&&Array.isArray(m.v))r.v=r.v.map((d,i)=>isFinite(+m.v[i])&&m.v[i]!==''?+m.v[i]:d)});
+  if(s.calc&&isFinite(+s.calc.dph)&&+s.calc.dph>0)out.calc.dph=+s.calc.dph;
+  out.profile={podpis:sStr(s.profile?.podpis,40)||'Bea',sms:sStr(s.profile?.sms,11)||'BeQueen'};
+  return out;
+}
+function migrate(s){ /* jen pro seed */
+  s.templates=s.templates||structuredClone(DEFAULT_TEMPLATES);
+  for(const t of TYPES) if(!s.templates[t]) s.templates[t]=structuredClone(DEFAULT_TEMPLATES[t]);
+  s.calc=s.calc||structuredClone(DEFAULT_CALC);
+  s.profile=s.profile||{podpis:'Bea',sms:'BeQueen'};
+  return s;
+}
+function seed(){
+  return migrate({
+    version:1,created:new Date().toISOString(),lastBackup:null,
+    courses:[
+      {id:uid(),name:'PURE HEELS Technique & Choreo',type:'kurz',level:'začátečnice i mírně pokročilé',time:'19:30–21:00',hall:'Mendlovo náměstí 2a',start:'2027-01-12',lessons:8,capacity:'',priceEarly:3200,price:3600,ebUntil:'2026-12-31',deposit:'',link:'',status:'prodej',note:'Podle IG (prosinec 2026). Kapacitu, zálohu a odkaz doplní Bea.',done:{sal:1,reservio:1,teaser:1,prednost:1,otevreni:1},over:{}},
+      {id:uid(),name:'CHOREO & EXPRESSION',type:'kurz',level:'',time:'19:30–21:00',hall:'Veslařská 183',start:'2027-01-14',lessons:8,capacity:'',priceEarly:3200,price:3600,ebUntil:'2026-12-31',deposit:'',link:'',status:'prodej',note:'Early bird: rezervace a záloha do 31. 12. 2026 (IG).',done:{sal:1,reservio:1,teaser:1,prednost:1,otevreni:1},over:{}},
+      {id:uid(),name:'Lekce 5. 1.',type:'lekce',level:'',time:'',hall:'',start:'2027-01-05',lessons:1,capacity:'',priceEarly:'',price:'',ebUntil:'',deposit:'',link:'',status:'oznámit',note:'Z rozhovoru 22. 12.: ještě neoznámená. Název, čas a sál doplní Bea.',done:{},over:{}}
+    ]
+  });
+}
+let S=Store.load();
+function commit(){Store.save(S);render()}
+function saveOnly(){Store.save(S)}
+
+/* ---------- kroky ---------- */
+function lastLesson(c){return c.start?addDays(c.start,(Math.max(1,+c.lessons||1)-1)*7):''}
+function ebDate(c){if(c.ebUntil)return c.ebUntil;return ''}
+function steps(c){
+  if(!c.start)return [];
+  const tpl=S.templates[c.type]||[];
+  const out=[];
+  for(const t of tpl){
+    let base=t.a==='start'?c.start:t.a==='end'?lastLesson(c):ebDate(c);
+    if(!base)continue;
+    if(t.k==='navaz'&&c.type==='kurz'&&(+c.lessons||0)<5)continue;
+    const date=c.over?.[t.k]||addDays(base,t.o);
+    out.push({...t,date,course:c,done:!!c.done?.[t.k],moved:!!c.over?.[t.k]});
+  }
+  return out.sort((a,b)=>a.date<b.date?-1:1);
+}
+function allSteps(){
+  return S.courses.filter(c=>c.status!=='zrušeno').flatMap(c=>{
+    const st=steps(c);
+    // u skončeného kurzu nech jen kroky po poslední lekci (recenze, poděkování)
+    return c.status==='skončil'?st.filter(s=>s.a==='end'||s.date>lastLesson(c)):st;
+  });
+}
+
+/* ---------- texty ---------- */
+function linkOr(c){return c.link||'[odkaz na přihlášku]'}
+function stepDate(c,k){return steps(c).find(s=>s.k===k)?.date||''}
+function texts(key,c){
+  if(!c||!c.start)return [];
+  const n=c.name, nd=noDia(c.name), st=fmt(c.start), d=dayName(c.start), cas=c.time?' '+c.time:'', sal=c.hall?', '+c.hall:'';
+  const sig=S.profile.podpis||'Bea', snd=S.profile.sms||'BeQueen';
+  const ebT=c.priceEarly&&c.ebUntil?` Early bird ${c.priceEarly} Kč do ${fmt(c.ebUntil)}`:'';
+  const ebS=c.priceEarly&&c.ebUntil?`, early bird ${c.priceEarly} Kc do ${fmt(c.ebUntil)}`:'';
+  const les=(+c.lessons||1)>1?`, ${c.lessons} lekcí`:'';
+  const ebLeft=c.ebUntil&&stepDate(c,'ebremind')?diff(c.ebUntil,stepDate(c,'ebremind')):2;
+  const ebLeftCz=ebLeft<=0?'Dnes končí':ebLeft===1?'Zítra končí':`Za ${ebLeft} ${ebLeft<=4?'dny':'dní'} končí`;
+  const T={
+    teaser:[
+      {l:'Stories / WhatsApp skupina',t:`Queens, chystám pro vás něco nového 👑 ${n} startuje ${st} (${d}). Registrace otevírám ${fmt(stepDate(c,'otevreni')||addDays(c.start,-28))} a holky z minulého kurzu budou mít přednost. Kdo jde se mnou?`}
+    ],
+    prednost:[
+      {l:'E-mail: předmět',t:`Máš přednost: ${n} od ${st}`},
+      {l:'E-mail: text',t:`Ahoj Queen,\n\nprotože už se mnou tančíš, dostáváš místo v novém kurzu dřív než ostatní.\n\n${n}\n${d}${cas}${sal}\nstart ${st}${les?les+'.':''}${ebT ? '\n'+ebT.trim() : ''}\n\nPřihlásit se můžeš tady: ${linkOr(c)}\nPro ostatní otevírám registrace ${fmt(stepDate(c,'otevreni')||addDays(c.start,-28))}.\n\nTěším se na tebe!\n${sig}`},
+      {l:'SMS (se souhlasem)',sms:true,t:`OS: ${snd} - Mas prednost! ${nd}, start ${st}${ebS} ${noDia(linkOr(c))} Odhlaseni: STOP`}
+    ],
+    otevreni:[
+      {l:'Stories / WhatsApp skupina',t:`Registrace jsou otevřené! 👑 ${n}: ${d}${cas}${sal}, start ${st}${les?les+'.':''}${ebT} Přihlásit se můžeš tady: ${linkOr(c)} Jdeš poprvé? Nevadí, nikomu nemusíš nic dokazovat. Těším se na tebe!`},
+      {l:'E-mail: předmět',t:`Registrace otevřené: ${n} od ${st}`},
+      {l:'SMS (se souhlasem)',sms:true,t:`OS: ${snd} - Registrace otevrene! ${nd}, start ${st}${ebS} ${noDia(linkOr(c))} Odhlaseni: STOP`}
+    ],
+    ebremind:!(c.priceEarly&&c.ebUntil)?[]:[
+      {l:'Stories',t:`${ebLeftCz} early bird ⏳ ${n} za ${c.priceEarly} Kč jen do ${fmt(c.ebUntil)}, pak ${c.price} Kč. Odkaz: ${linkOr(c)}`},
+      {l:'SMS (se souhlasem)',sms:true,t:`OS: ${snd} - ${noDia(ebLeftCz)} early bird: ${nd} za ${c.priceEarly} Kc do ${fmt(c.ebUntil)} ${noDia(linkOr(c))} Odhlaseni: STOP`}
+    ],
+    posledni:[
+      {l:'Stories / WhatsApp skupina',t:`Poslední volná místa na ${n} (${st}) 👑 Kdo ještě váhá, teď je ta chvíle: ${linkOr(c)}`}
+    ],
+    uvitani:[
+      {l:'E-mail: předmět',t:`Vítej v kurzu ${n}! Co tě čeká na 1. lekci`},
+      {l:'E-mail: text',t:`Ahoj,\n\nmoc se těším na první lekci ${n}: ${d} ${st}${cas}${sal}.\n\nCo s sebou:\n• boty na podpatku (na první lekci stačí jakékoli, ve kterých se cítíš stabilně)\n• pohodlné oblečení, ve kterém se dobře hýbeš\n• chrániče na kolena, pití a ručník\n\nPřijď prosím o 10 minut dřív, ať se v klidu převlékneš. Jestli jdeš poprvé a sama, řekni mi to, seznámím tě s holkami.\n\nNikomu nic nedokazuješ, všechny jsme jednou začínaly.\n\nTěším se!\n${sig}`}
+    ],
+    pripominka:[
+      {l:'SMS (servisní, bez reklamy)',sms:true,t:`${snd}: Pripominam ${nd} ${st}${c.time?' v '+c.time.slice(0,5):''}${c.hall?', '+noDia(c.hall):''}. Nezapomen podpatky a piti. Kdyz nemuzes, dej vedet. Tesim se! ${noDia(sig)}`}
+    ],
+    navaz:[
+      {l:'E-mail: předmět',t:`Pokračujeme? Máš přednostní místo v dalším kurzu`},
+      {l:'E-mail: text',t:`Ahoj Queen,\n\nděkuju, že tančíš se mnou v ${n}. Pro holky z tohohle kurzu držím přednostní místa v dalším běhu, ještě než ho oznámím všem.\n\nNapiš mi nebo se přihlas tady: ${linkOr(c)}\n\n${sig}`}
+    ],
+    recenze:[
+      {l:'E-mail: předmět',t:`Díky za ${n}! Napíšeš mi pár slov?`},
+      {l:'E-mail: text',t:`Ahoj,\n\nmoc děkuju za ${n}, bylo mi s vámi skvěle. Pomohlo by mi, kdybys napsala pár vět o tom, jaké to pro tebe bylo. Holky, které váhají, to nejvíc přesvědčí.\n\nRecenze: [odkaz na Google]\n\nDíky!\n${sig}`}
+    ]
+  };
+  // data končí tečkou („9. 3.“), proto slít případné „..“ do jedné
+  return (T[key]||[]).map(x=>({...x,t:x.t.replace(/\.\.+/g,'.')}));
+}
+
+/* ---------- UI helpers ---------- */
+const $=s=>document.querySelector(s);
+let view='home', calcTab=0, txCourse=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)}
+function pill(ty){return ty==='mk'?'<span class="pill p-mk">marketing</span>':ty==='sv'?'<span class="pill p-sv">servis</span>':''}
+function whenLabel(date){const d=diff(date,todayIso());if(d===0)return 'dnes';if(d===1)return 'zítra';if(d===-1)return 'včera';if(d<0)return `před ${-d} d`;if(d<7)return `za ${d} d · ${fmt(date)}`;return fmt(date)}
+const ICONS={
+  home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>',
+  courses:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
+  texts:'<svg viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4z"/></svg>',
+  calc:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"/></svg>',
+  settings:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>'
+};
+function renderNav(){
+  const items=[['home','Přehled'],['courses','Kurzy'],['texts','Texty'],['calc','Kalkulačka'],['settings','Nastavení']];
+  $('#nav').innerHTML=items.map(([k,l])=>`<button class="${view===k?'on':''}" data-nav="${k}" aria-label="${l}">${ICONS[k]}${l}</button>`).join('');
+}
+function taskRow(s,showCourse=true){
+  const late=!s.done&&s.date<todayIso();
+  const hasTx=s.tx&&texts(s.tx,s.course).length;
+  return `<div class="task ${late?'late':''} ${s.done?'done':''}">
+    <button class="chk ${s.done?'on':''}" data-toggle="${esc(s.course.id)}|${esc(s.k)}" aria-label="Hotovo"></button>
+    <div class="body"><div class="t">${esc(s.l)}</div>
+      <div class="m">${showCourse?esc(s.course.name)+' · ':''}${pill(s.ty)}${esc(s.ch)}${s.moved?' · <i>posunuto ručně</i>':''}</div>
+      ${hasTx?`<button class="btn link" data-text="${esc(s.course.id)}|${esc(s.tx)}">Zobrazit texty</button>`:''}
+    </div>
+    <div class="when">${whenLabel(s.date)}</div></div>`;
+}
+
+/* ---------- views ---------- */
+function vHome(){
+  const t=todayIso(), all=allSteps();
+  const late=all.filter(s=>!s.done&&s.date<t);
+  const today=all.filter(s=>!s.done&&s.date===t);
+  const week=all.filter(s=>!s.done&&s.date>t&&diff(s.date,t)<=7);
+  const later=all.filter(s=>!s.done&&diff(s.date,t)>7&&diff(s.date,t)<=30);
+  const backupDays=S.lastBackup?diff(t,S.lastBackup.slice(0,10)):null;
+  let h=(LOAD_ERROR?`<div class="card" style="border-color:var(--red);background:var(--red-bg)"><b>Pozor:</b> ${esc(LOAD_ERROR)}</div>`:'')+`<h2>Ahoj Beo 👑</h2><p class="sub">Co je potřeba udělat. Hotové odškrtni kolečkem.</p>`;
+  if(backupDays===null||backupDays>14) h+=`<div class="card beige"><b>Záloha:</b> ${backupDays===null?'zatím jsi data nezálohovala':'poslední záloha před '+backupDays+' dny'}. Data jsou jen v tomhle telefonu. <button class="btn small" data-act="export">Zálohovat</button></div>`;
+  const sec=(title,list,empty)=>`<h3>${title} <span class="count">${list.length}</span></h3><div class="card">${list.length?list.map(s=>taskRow(s)).join(''):`<div class="empty">${empty}</div>`}</div>`;
+  if(late.length) h+=sec('Po termínu',late,'');
+  h+=sec('Dnes',today,'Na dnešek nic. 🎉');
+  h+=sec('Příštích 7 dní',week,'Tento týden nic dalšího.');
+  h+=sec('Do měsíce',later,'Nic.');
+  const upcoming=S.courses.filter(c=>c.start&&c.start>=t&&c.status!=='zrušeno').sort((a,b)=>a.start<b.start?-1:1).slice(0,3);
+  if(upcoming.length) h+=`<h3>Nejbližší starty</h3>`+upcoming.map(courseCard).join('');
+  return h;
+}
+function courseCard(c){
+  const st=steps(c), done=st.filter(s=>s.done).length, next=st.find(s=>!s.done);
+  return `<div class="card course" data-open="${esc(c.id)}">
+    <div class="row" style="justify-content:space-between"><span class="status">${esc(c.type)} · ${esc(c.status)}</span><span class="status">${c.start?fmtY(c.start):'bez data'}</span></div>
+    <div class="name">${esc(c.name)}</div>
+    <div class="info">${[c.start?dayName(c.start):'',c.time,c.hall].filter(Boolean).map(esc).join(' · ')||'doplň den, čas a sál'}</div>
+    ${next?`<div class="next">Další krok: <b>${esc(next.l)}</b> · ${whenLabel(next.date)}</div>`:''}
+    <div class="bar"><i style="width:${st.length?Math.round(done/st.length*100):0}%"></i></div></div>`;
+}
+function vCourses(){
+  const t=todayIso();
+  const act=S.courses.filter(c=>!['skončil','zrušeno'].includes(c.status)).sort((a,b)=>(a.start||'9')<(b.start||'9')?-1:1);
+  const old=S.courses.filter(c=>['skončil','zrušeno'].includes(c.status));
+  return `<div class="row" style="justify-content:space-between"><h2>Kurzy a akce</h2><button class="btn gold" data-act="new">+ Přidat</button></div>
+  <p class="sub">Kurz, open class, workshop, lekce nebo videoprojekt. Z data 1. lekce se samy spočítají kroky.</p>
+  ${act.map(courseCard).join('')||'<div class="empty">Zatím nic. Přidej první kurz.</div>'}
+  ${old.length?`<h3>Skončené a zrušené</h3>${old.map(courseCard).join('')}`:''}`;
+}
+function vTexts(){
+  const list=S.courses.filter(c=>c.status!=='zrušeno');
+  if(!list.length)return '<h2>Texty</h2><div class="empty">Nejdřív přidej kurz.</div>';
+  if(!txCourse||!list.find(c=>c.id===txCourse)) txCourse=list[0].id;
+  const c=list.find(x=>x.id===txCourse);
+  if(!c.start)return `<h2>Texty</h2><div class="tabs">${list.map(x=>`<button class="${x.id===c.id?'on':''}" data-txc="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div><div class="card beige">U „${esc(c.name)}“ chybí datum 1. lekce. Doplň ho v Kurzech a texty se vytvoří.</div>`;
+  const keys=[...new Set(steps(c).map(t=>t.tx).filter(Boolean))].filter(k=>texts(k,c).length);
+  return `<h2>Texty</h2><p class="sub">Hotové texty z údajů o kurzu. Uprav je do svého hlasu a zkopíruj.</p>
+  <div class="tabs">${list.map(x=>`<button class="${x.id===c.id?'on':''}" data-txc="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>
+  ${keys.map(k=>{const st=steps(c).find(t=>t.tx===k);return `<h3>${esc(st.l)}</h3>`+texts(k,c).map(textBlock).join('')}).join('')}
+  <p class="note">SMS jsou bez diakritiky, jinak se do jedné SMS vejde jen 70 znaků. Marketingové SMS jen holkám, které daly souhlas, vždy s „OS:“ a odhlášením STOP. Servisní připomínka smí všem přihlášeným, ale bez reklamy.</p>`;
+}
+function textBlock(x){
+  const len=x.t.length, over=x.sms&&len>160;
+  return `<div class="card"><div class="txtmeta"><span>${esc(x.l)}</span>${x.sms?`<span class="${over?'warn':''}">${len}/160 znaků${over?' · zkrať':''}</span>`:''}</div>
+  <div class="txt">${esc(x.t)}</div><button class="btn small" data-copy="${encodeURIComponent(x.t)}">Kopírovat</button></div>`;
+}
+function calcModel(i){
+  const g=k=>+S.calc.rows.find(r=>r.k===k).v[i]||0;
+  const cena=g('cena'),lekci=g('lekci'),kurzy=g('kurzy'),kap=g('kap'),obs=g('obs')/100,behy=g('behy'),sal=g('sal'),prime=g('prime'),fix=g('fix'),dan=g('dan')/100,admin=g('admin'),delka=g('delka'),cil=g('cil');
+  const mist=kurzy*kap, prod=Math.round(mist*obs), trzbaBeh=prod*cena, trzbaRok=trzbaBeh*behy;
+  const lekciRok=kurzy*lekci*behy, primeRok=(sal+prime)*lekciRok, fixRok=fix*12;
+  const zisk=trzbaRok-primeRok-fixRok, rez=Math.max(0,zisk)*dan, cisty=(zisk-rez)/12;
+  const hod=lekciRok*delka, hodAll=hod+admin*lekci*behy;
+  const potreba=cil*12/(1-dan)+primeRok+fixRok;
+  const minHolek=cena?Math.ceil((primeRok+fixRok)/(cena*kurzy*behy)):0;
+  return {mist,prod,cenaLekce:lekci?cena/lekci:0,trzbaBeh,trzbaRok,primeRok,fixRok,zisk,rez,cisty,rozdil:cisty-cil,hod,
+    naHod:hod?(zisk-rez)/hod:0,naHodAll:hodAll?(zisk-rez)/hodAll:0,ziskLekce:lekciRok?zisk/lekciRok:0,
+    bodZvratu:mist&&cena&&behy?(primeRok+fixRok)/(mist*cena*behy):0,minHolek,
+    obsCil:mist&&cena&&behy?potreba/(mist*cena*behy):0,cenaCil:mist&&obs&&behy?potreba/(mist*obs*behy):0,
+    dph:trzbaRok>=S.calc.dph?'nad hranicí':trzbaRok>=S.calc.dph*0.85?'blízko':'pod'};
+}
+function vCalc(){
+  const N=S.calc.names, M=N.map((_,i)=>calcModel(i));
+  const pct=v=>Math.round(v*100)+' %';
+  const out=[
+    ['Prodaná místa za běh',m=>m.prod+' z '+m.mist],
+    ['Cena za lekci pro holku',m=>kc(m.cenaLekce)],
+    ['Tržby za rok',m=>kc(m.trzbaRok)],
+    ['Náklady za rok',m=>kc(m.primeRok+m.fixRok)],
+    ['Rezerva na daně',m=>kc(m.rez)],
+    ['Čistý měsíčně (průměr za rok)',m=>kc(m.cisty),'key'],
+    ['Proti cíli měsíčně',m=>`<span class="${m.rozdil<0?'neg':''}">${m.rozdil>0?'+':''}${kc(m.rozdil)}</span>`],
+    ['Zisk na jednu lekci',m=>kc(m.ziskLekce)],
+    ['Čistý na odučenou hodinu',m=>kc(m.naHod)],
+    ['Na hodinu práce vč. přípravy',m=>kc(m.naHodAll)],
+    ['Min. holek v kurzu, aby se to zaplatilo',m=>m.minHolek],
+    ['Potřebná obsazenost na cíl',m=>`<span class="${m.obsCil>1?'neg':''}">${pct(m.obsCil)}</span>`],
+    ['Potřebná cena kurzu na cíl',m=>kc(m.cenaCil)],
+    ['DPH (obrat '+(S.calc.dph/1e6).toLocaleString('cs-CZ')+' mil. Kč)',m=>`<span class="${m.dph!=='pod'?'neg':''}">${m.dph}</span>`]
+  ];
+  const m=M[calcTab];
+  return `<h2>Kalkulačka</h2><p class="sub">Kolik ti zůstane měsíčně v průměru za celý rok. Modrá čísla můžeš měnit, žlutá jsou zatím odhad.</p>
+  <div class="tabs">${N.map((n,i)=>`<button class="${i===calcTab?'on':''}" data-calctab="${i}">${esc(n)}</button>`).join('')}</div>
+  <div class="kpi"><div><b>${kc(m.cisty)}</b><span>čistý měsíčně</span></div><div><b class="${m.rozdil<0?'neg':''}">${m.rozdil>0?'+':''}${kc(m.rozdil)}</b><span>proti cíli</span></div></div>
+  <div class="card"><table class="calc"><tr><th>Vstupy</th>${N.map(n=>`<th>${esc(n)}</th>`).join('')}</tr>
+  ${S.calc.rows.map((r,ri)=>`<tr><td>${esc(r.l)}</td>${r.v.map((v,i)=>`<td><input inputmode="decimal" class="${r.est?'est':''}" value="${esc(v)}" data-calc="${ri}|${i}"></td>`).join('')}</tr>`).join('')}
+  </table></div>
+  <div class="card"><table class="calc"><tr><th>Výsledky</th>${N.map(n=>`<th>${esc(n)}</th>`).join('')}</tr>
+  ${out.map(([l,f,cls])=>`<tr class="${cls||''}"><td>${l}</td>${M.map(x=>`<td>${f(x)}</td>`).join('')}</tr>`).join('')}
+  </table>
+  <p class="note">Orientační model: běhy po 8 lekcích jednou týdně, léto bez kurzů. Soukromé lekce, open classy, workshopy a poukazy jsou navíc. Skutečné náklady, daně a DPH ověří účetní.</p></div>
+  <label class="f">Hranice DPH (Kč obratu za rok)<input inputmode="numeric" value="${esc(S.calc.dph)}" data-dph></label>
+  <div class="row" style="margin-top:12px"><button class="btn ghost small" data-act="calcreset">Vrátit výchozí čísla</button></div>`;
+}
+function vSettings(){
+  return `<h2>Nastavení</h2>
+  <h3>Kroky podle typu akce</h3><p class="sub">Kolik dní před 1. lekcí (záporné číslo) nebo po ní se má krok udělat. U „konce early bird“ se počítá od data early bird.</p>
+  ${TYPES.map(t=>`<div class="card"><b style="font-family:var(--serif);font-size:18px;color:#000">${esc(t)}</b>
+    ${S.templates[t].map((s,i)=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span style="flex:1;font-size:14px">${esc(s.l)} <span class="m" style="color:var(--muted);font-size:12px">· od ${s.a==='start'?'1. lekce':s.a==='end'?'poslední lekce':'konce early bird'}</span></span><input style="width:70px;text-align:right;padding:6px;border:1px solid var(--line);border-radius:8px" inputmode="numeric" value="${esc(s.o)}" data-off="${t}|${i}"></div>`).join('')}
+  </div>`).join('')}
+  <div class="row"><button class="btn ghost small" data-act="tplreset">Vrátit výchozí kroky</button></div>
+  <h3>Podpis v textech</h3>
+  <div class="grid2"><label class="f">Podpis<input value="${esc(S.profile.podpis)}" data-prof="podpis"></label><label class="f">Odesílatel SMS<input value="${esc(S.profile.sms)}" data-prof="sms"></label></div>
+  <h3>Záloha dat</h3>
+  <p class="sub">Data jsou zatím jen v tomhle zařízení. Zálohu ulož třeba na Disk nebo pošli Lukášovi. Stejným souborem data přeneseš do jiného telefonu.</p>
+  <div class="row"><button class="btn" data-act="export">Stáhnout zálohu</button><label class="btn ghost">Nahrát zálohu<input type="file" accept="application/json" data-import hidden></label></div>
+  <p class="note">Poslední záloha: ${S.lastBackup?fmtY(S.lastBackup.slice(0,10)):'zatím žádná'} · verze 1</p>
+  ${LOAD_ERROR?'<div class="row" style="margin-top:8px"><button class="btn ghost small" data-act="exportraw">Stáhnout poškozená data</button></div>':''}
+  <h3>Začít znovu</h3><button class="btn ghost small" data-act="wipe">Smazat všechna data v tomto zařízení</button>`;
+}
+
+/* ---------- course sheet ---------- */
+function openCourse(id){
+  const isNew=!id;
+  const c=isNew?{id:uid(),name:'',type:'kurz',level:'',time:'',hall:'',start:'',lessons:8,capacity:'',priceEarly:'',price:'',ebUntil:'',deposit:'',link:'',status:'plán',note:'',done:{},over:{}}:structuredClone(S.courses.find(x=>x.id===id));
+  const st=isNew?[]:steps(S.courses.find(x=>x.id===id));
+  const f=(k,l,type='text',extra='')=>`<label class="f">${l}<input type="${type}" data-f="${k}" value="${esc(c[k]??'')}" ${extra}></label>`;
+  const bg=document.createElement('div');bg.className='sheet-bg';
+  bg.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><button class="close" data-close aria-label="Zavřít">×</button>
+    <h2>${isNew?'Nový kurz nebo akce':esc(c.name)}</h2>
+    ${!isNew&&st.length?`<h3>Kroky</h3><p class="sub">Odškrtni hotové. Klepnutím na datum ho můžeš ručně posunout.</p><div class="card">${st.map(s=>`<div class="task ${!s.done&&s.date<todayIso()?'late':''} ${s.done?'done':''}"><button class="chk ${s.done?'on':''}" data-toggle="${esc(c.id)}|${esc(s.k)}" aria-label="Hotovo"></button><div class="body"><div class="t">${esc(s.l)}</div><div class="m">${pill(s.ty)}${esc(s.ch)}</div></div><input type="date" value="${esc(s.date)}" data-over="${esc(c.id)}|${esc(s.k)}" style="border:0;background:none;color:var(--gold-d);font-weight:500;width:130px"></div>`).join('')}</div>`:''}
+    <h3>Údaje</h3>
+    ${f('name','Název')}
+    <div class="grid2"><label class="f">Typ<select data-f="type">${TYPES.map(t=>`<option ${t===c.type?'selected':''}>${t}</option>`).join('')}</select></label>
+    <label class="f">Stav<select data-f="status">${STATUSES.map(t=>`<option ${t===c.status?'selected':''}>${t}</option>`).join('')}</select></label></div>
+    <div class="grid2">${f('start','1. lekce','date')}${f('lessons','Počet lekcí','number','min="1"')}</div>
+    <div class="grid2">${f('time','Čas (např. 19:30–21:00)')}${f('hall','Sál')}</div>
+    ${f('level','Úroveň')}
+    <div class="grid2">${f('capacity','Kapacita','number')}${f('deposit','Záloha (Kč)','number')}</div>
+    <div class="grid2">${f('priceEarly','Cena early bird (Kč)','number')}${f('price','Běžná cena (Kč)','number')}</div>
+    ${f('ebUntil','Early bird do','date')}
+    ${f('link','Odkaz na přihlášku','url')}
+    <label class="f">Poznámka<textarea data-f="note">${esc(c.note)}</textarea></label>
+    <div class="row" style="margin-top:16px;justify-content:space-between">
+      <button class="btn" data-save>${isNew?'Přidat':'Uložit'}</button>
+      ${isNew?'':`<span class="row"><button class="btn ghost small" data-dup>Zkopírovat jako další běh</button><button class="btn ghost small" data-del>Smazat</button></span>`}
+    </div></div>`;
+  document.body.appendChild(bg);
+  const close=()=>bg.remove();
+  bg.addEventListener('click',e=>{
+    if(e.target===bg||e.target.closest('[data-close]'))return close();
+    const tg=e.target.closest('[data-toggle]');
+    if(tg){toggle(tg.dataset.toggle,false);const on=!tg.classList.contains('on');tg.classList.toggle('on',on);tg.closest('.task').classList.toggle('done',on);render();return}
+    if(e.target.closest('[data-save]')){
+      bg.querySelectorAll('[data-f]').forEach(i=>{let v=i.value.trim();if(i.type==='number')v=v===''?'':+v;c[i.dataset.f]=v});
+      if(!c.name){toast('Doplň název');return}
+      const ix=S.courses.findIndex(x=>x.id===c.id);
+      if(ix<0)S.courses.push(c);else{c.done=S.courses[ix].done;c.over=S.courses[ix].over;S.courses[ix]=c}
+      commit();close();toast('Uloženo');return}
+    if(e.target.closest('[data-del]')){if(confirm('Smazat „'+c.name+'“? Tohle nejde vrátit.')){S.courses=S.courses.filter(x=>x.id!==c.id);commit();close();toast('Smazáno')}return}
+    if(e.target.closest('[data-dup]')){const o=S.courses.find(x=>x.id===c.id);const n=structuredClone(o);n.id=uid();n.done={};n.over={};n.status='plán';n.link='';
+      if(o.start){const end=lastLesson(o);n.start=addDays(end,14)} if(o.ebUntil&&o.start&&n.start)n.ebUntil=addDays(n.start,diff(o.ebUntil,o.start));
+      S.courses.push(n);commit();close();openCourse(n.id);toast('Další běh vytvořen, zkontroluj datum');return}
+  });
+  bg.addEventListener('change',e=>{
+    const o=e.target.closest('[data-over]');
+    if(o){const [cid,k]=o.dataset.over.split('|');const cc=S.courses.find(x=>x.id===cid);cc.over=cc.over||{};
+      const auto=steps({...cc,over:{}}).find(s=>s.k===k)?.date;
+      if(!o.value||o.value===auto)delete cc.over[k];else cc.over[k]=o.value;commit();toast('Datum kroku upraveno')}
+  });
+}
+
+function toggle(v,rerender=true){const [cid,k]=v.split('|');const c=S.courses.find(x=>x.id===cid);if(!c)return;c.done=c.done||{};if(c.done[k])delete c.done[k];else c.done[k]=1;rerender?commit():saveOnly()}
+async function exportData(raw){
+  const name=(raw?'be-queen-studio-poskozena-data-':'be-queen-studio-zaloha-')+todayIso()+'.json';
+  const content=raw?(localStorage.getItem(KEY)||''):JSON.stringify(S,null,2);
+  const file=new File([content],name,{type:'application/json'});
+  let started=false;
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Záloha Be Queen studia'});started=true}
+  }catch(e){if(e&&e.name==='AbortError'){toast('Záloha zrušena');return}}
+  if(!started){const url=URL.createObjectURL(file);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}
+  if(raw)return;
+  setTimeout(()=>{if(confirm('Uložila se záloha (třeba na Disk nebo do Souborů)?')){S.lastBackup=new Date().toISOString();commit();toast('Záloha zapsaná')}},600);
+}
+
+/* ---------- render + events ---------- */
+function render(){
+  $('#today').textContent=new Date().toLocaleDateString('cs-CZ',{weekday:'short',day:'numeric',month:'numeric'});
+  renderNav();
+  const V={home:vHome,courses:vCourses,texts:vTexts,calc:vCalc,settings:vSettings};
+  $('#app').innerHTML=V[view]();
+}
+document.addEventListener('click',async e=>{
+  if(e.target.closest('.sheet-bg'))return;
+  const n=e.target.closest('[data-nav]');if(n){view=n.dataset.nav;render();scrollTo(0,0);return}
+  const tg=e.target.closest('[data-toggle]');if(tg){toggle(tg.dataset.toggle);return}
+  const op=e.target.closest('[data-open]');if(op){openCourse(op.dataset.open);return}
+  const tx=e.target.closest('[data-text]');if(tx){const [cid]=tx.dataset.text.split('|');txCourse=cid;view='texts';render();scrollTo(0,0);return}
+  const txc=e.target.closest('[data-txc]');if(txc){txCourse=txc.dataset.txc;render();return}
+  const cp=e.target.closest('[data-copy]');if(cp){const t=decodeURIComponent(cp.dataset.copy);try{await navigator.clipboard.writeText(t);toast('Zkopírováno')}catch(_){prompt('Zkopíruj text:',t)}return}
+  const ct=e.target.closest('[data-calctab]');if(ct){calcTab=+ct.dataset.calctab;render();return}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  const act=a.dataset.act;
+  if(act==='new')openCourse(null);
+  if(act==='export')exportData(false);
+  if(act==='exportraw')exportData(true);
+  if(act==='calcreset'&&confirm('Vrátit kalkulačku na výchozí čísla?')){S.calc=structuredClone(DEFAULT_CALC);commit()}
+  if(act==='tplreset'&&confirm('Vrátit všechny kroky na výchozí dny?')){S.templates=structuredClone(DEFAULT_TEMPLATES);commit()}
+  if(act==='wipe'&&confirm('Opravdu smazat všechna data v tomto zařízení? Bez zálohy to nejde vrátit.')){try{localStorage.removeItem(KEY)}catch(_){}LOAD_ERROR=null;S=Store.load();render();toast('Začínáš znovu')}
+});
+document.addEventListener('change',e=>{
+  const c=e.target.closest('[data-calc]');if(c){const [r,i]=c.dataset.calc.split('|').map(Number);const v=parseFloat(String(c.value).replace(',','.'));if(!isNaN(v)){S.calc.rows[r].v[i]=v;commit()}return}
+  const d=e.target.closest('[data-dph]');if(d){const v=parseFloat(d.value);if(!isNaN(v)){S.calc.dph=v;commit()}return}
+  const o=e.target.closest('[data-off]');if(o){const [t,i]=o.dataset.off.split('|');const v=parseInt(o.value,10);if(!isNaN(v)){S.templates[t][+i].o=v;commit();toast('Uloženo')}return}
+  const p=e.target.closest('[data-prof]');if(p){S.profile[p.dataset.prof]=p.value.trim();commit();return}
+});
+document.addEventListener('change',async e=>{
+  const im=e.target.closest('[data-import]');if(!im||!im.files[0])return;
+  let s;
+  try{s=sanitize(JSON.parse(await im.files[0].text()))}catch(_){alert('Tohle není platná záloha Be Queen studia. Nic se nezměnilo.');im.value='';return}
+  im.value='';
+  if(!confirm(`Nahrát zálohu (${s.courses.length} kurzů a akcí)? Přepíše data v tomto zařízení.`))return;
+  LOAD_ERROR=null;S=s;if(Store.save(S)){render();toast('Záloha nahrána')}
+});
+
+render();
+if('serviceWorker' in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Offline režim se nepodařilo zapnout:',e))}
+</script>
+</body>
+</html>
